@@ -24,7 +24,7 @@ html, body, [class*="css"], .stApp, .main, .block-container {
     background-color: #000000 !important;
     color: #ffffff !important;
     font-weight: 400 !important;
-    font-size: 20px !important;
+    font-size: 19px !important;
 }
 
 #MainMenu, footer, header { visibility: hidden; }
@@ -230,10 +230,18 @@ button[data-testid="stNumberInputStepDown"] {
     outline: none !important;
 }
 button[key*="del_"] {
-    font-size: 0.5rem !important;
-    width: 0.5rem !important;
-    height: 0.5rem !important;
+    width: 18px !important;
+    height: 18px !important;
+    font-size: 10px !important;
+
     padding: 0 !important;
+    min-height: 0 !important;
+
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+
+    line-height: 1 !important;
 }
 /* 삭제 버튼과 레이블의 수직 정렬을 맞추기 */
 div[data-testid="column"]:has(button[key*="del_"]) {
@@ -241,15 +249,6 @@ div[data-testid="column"]:has(button[key*="del_"]) {
     align-items: center;
     justify-content: flex-end;
     margin-top: 1px; /* 레이블 텍스트 높이에 맞춰 미세 조정 */
-}
-
-/* 휴지통 버튼 자체의 스타일링 */
-button[key*="del_"] {
-    background: none !important;
-    border: none !important;
-    padding: 0 !important;
-    font-size: 0.5rem !important;
-    line-height: 0 !important;
 }
 
 
@@ -460,7 +459,7 @@ with left_col:
                     c_title, c_del = st.columns([5, 1], vertical_alignment="center")
                     c_title.markdown(f"<div class='item-label'>{item['label']}</div>", unsafe_allow_html=True)
                     with c_del:
-                        if st.button("x", key=f"del_{nk}"):
+                        if st.button("✕", key=f"del_{nk}"):
                             data.pop(idx)
                             st.rerun()
 
