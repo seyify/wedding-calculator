@@ -410,7 +410,7 @@ with left_col:
                     ca, cb = st.columns([1, 2])
                     with ca:
                         item_cur = st.selectbox(
-                            "", list(CURRENCY_SYMBOLS.keys()),
+                            "Currency", list(CURRENCY_SYMBOLS.keys()),
                             index=list(CURRENCY_SYMBOLS.keys()).index(item.get("input_cur", "KRW")),
                             key=f"cur_{nk}",
                             label_visibility="collapsed"
