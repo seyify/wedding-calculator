@@ -23,8 +23,8 @@ html, body, [class*="css"], .stApp, .main, .block-container {
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, sans-serif !important;
     background-color: #000000 !important;
     color: #ffffff !important;
-    font-weight: 500 !important;
-    font-size: 23px !important;
+    font-weight: 400 !important;
+    font-size: 22px !important;
 }
 
 #MainMenu, footer, header { visibility: hidden; }
