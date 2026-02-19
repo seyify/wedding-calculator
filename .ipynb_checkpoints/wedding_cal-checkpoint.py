@@ -23,7 +23,8 @@ html, body, [class*="css"], .stApp, .main, .block-container {
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, sans-serif !important;
     background-color: #000000 !important;
     color: #ffffff !important;
-    font-weight: 400 !important;
+    font-weight: 500 !important;
+    font-size: 23px !important;
 }
 
 #MainMenu, footer, header { visibility: hidden; }
@@ -32,7 +33,7 @@ html, body, [class*="css"], .stApp, .main, .block-container {
 /* 모든 텍스트 흰색 */
 h1, h2, h3, h4, p, span, label, div, li, a {
     color: #ffffff !important;
-    font-weight: 300 !important;
+    font-weight: 400 !important;
 }
 
 h1 {
@@ -46,8 +47,8 @@ h1 {
 div[data-testid="stWidgetLabel"] label,
 div[data-testid="stWidgetLabel"] p {
     color: #ffffff !important;
-    font-size: 1.0rem !important;
-    font-weight: 400 !important;
+    font-size: 1.3rem !important;
+    font-weight: 700 !important;
     text-transform: uppercase;
     letter-spacing: 0.08em;
 }
@@ -74,10 +75,10 @@ div[data-testid="stSelectbox"] > div > div,
 div[data-baseweb="select"] span,
 div[data-baseweb="select"] div {
     background: #1c1c1c !important;
-    border: 1px solid #2a2a2a !important;
     border-radius: 8px !important;
     color: #ffffff !important;
     font-weight: 300 !important;
+    font-size: 0.85rem !important;
 }
 div[data-baseweb="popover"] ul { background: #1c1c1c !important; }
 div[data-baseweb="popover"] li { color: #ffffff !important; font-weight: 300 !important; }
@@ -87,12 +88,12 @@ div[data-baseweb="popover"] li:hover { background: #2a2a2a !important; }
 .stButton > button {
     background: transparent !important;
     color: #ffffff !important;
-    border: 1px solid #2a2a2a !important;
+    border: 0.5px solid #2a2a2a !important;
     border-radius: 8px !important;
     font-weight: 500 !important;
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, sans-serif !important;
     transition: opacity 0.2s !important;
-    font-size: 1.5rem !important;
+    font-size: 0.7rem !important;
 }
 .stButton > button:hover { opacity: 0.82 !important; }
 .stButton > button p { font-weight: 400 !important; }
@@ -139,6 +140,29 @@ div[data-testid="stCaptionContainer"] p {
 }
 div[data-testid="stTextInput"] input::placeholder {
     color: #eeeeee !important;
+}
+div[data-baseweb="input"] {
+    border: 1px solid #2a2a2a !important;
+    box-shadow: none !important;
+    background: #1c1c1c !important;
+}
+
+div[data-testid="stExpander"] summary {
+    background: #111111 !important;
+    color: #ffffff !important;
+}
+
+div[data-testid="stNumberInput"] > div > div:last-child {
+    border-left: none !important;
+}
+div[data-testid="stNumberInput"] button {
+    border-left: none !important;
+    border-top: none !important;
+    border-bottom: none !important;
+}
+button[data-testid="stNumberInputStepUp"],
+button[data-testid="stNumberInputStepDown"] {
+    display: none !important;
 }
 
 /* 커스텀 */
@@ -205,14 +229,36 @@ div[data-testid="stTextInput"] input::placeholder {
     box-shadow: none !important;
     outline: none !important;
 }
+button[key*="del_"] {
+    font-size: 0.5rem !important;
+    width: 0.5rem !important;
+    height: 0.5rem !important;
+    padding: 0 !important;
+}
+/* 삭제 버튼과 레이블의 수직 정렬을 맞추기 */
+div[data-testid="column"]:has(button[key*="del_"]) {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin-top: 1px; /* 레이블 텍스트 높이에 맞춰 미세 조정 */
+}
+
+/* 휴지통 버튼 자체의 스타일링 */
+button[key*="del_"] {
+    background: none !important;
+    border: none !important;
+    padding: 0 !important;
+    font-size: 0.5rem !important;
+    line-height: 0 !important;
+}
 
 </style>
 """, unsafe_allow_html=True)
 
 
-# ─────────────────────────────────────────────
+# 
 # 환율
-# ─────────────────────────────────────────────
+# 
 CURRENCY_SYMBOLS = {
     "USD": "$", "EUR": "€", "GBP": "£", "JPY": "¥",
     "CNY": "¥", "AUD": "A$", "CAD": "C$", "SGD": "S$",
@@ -239,9 +285,9 @@ def get_rate(currency: str) -> float:
 )
 
 
-# ─────────────────────────────────────────────
+# 
 # 세션 초기화
-# ─────────────────────────────────────────────
+# 
 def default_items():
     return {
         "pre_wedding": [
@@ -275,9 +321,9 @@ if "currency"      not in st.session_state: st.session_state.currency       = "U
 if "note_editing"  not in st.session_state: st.session_state.note_editing   = {}
 
 
-# ─────────────────────────────────────────────
+# 
 # 헬퍼
-# ─────────────────────────────────────────────
+# 
 def krw_to_main(krw_val):
     return krw_val * get_rate(st.session_state.currency)
 
@@ -295,28 +341,32 @@ def from_krw(krw_val, currency):
 def fmt(val, currency=None):
     cur = currency or st.session_state.currency
     sym = CURRENCY_SYMBOLS.get(cur, "")
-    if cur in ("JPY", "KRW", "VND") or abs(val) >= 10000:
+    # 소수점 불필요한 통화
+    no_decimal = ["JPY", "KRW", "VND", "HKD", "THB"]
+    if cur in no_decimal or abs(val) >= 10000:
         return f"{sym} {val:,.0f}"
     return f"{sym} {val:,.2f}"
 
 
-# ─────────────────────────────────────────────
+# 
 # 헤더
-# ─────────────────────────────────────────────
+# 
 st.markdown("<h1>💍 Wedding Cost Calculator</h1>", unsafe_allow_html=True)
-st.markdown("<p style='color:#ffffff;font-weight:300;margin-top:-0.4rem;margin-bottom:1.5rem;'>Plan your dream wedding and keep your budget on track</p>", unsafe_allow_html=True)
+st.markdown("<p style='color:#ffffff;font-weight:300;margin-top:-0.4rem;margin-bottom:1.5rem;'>Plan smart. Spend wisely</p>", unsafe_allow_html=True)
 
 
-# ─────────────────────────────────────────────
+# 
 # 설정 행
-# ─────────────────────────────────────────────
+# 
 st.markdown("---")
-col_save, col_load, col_name = st.columns([1, 1, 2])
+col_save, col_load, col_name = st.columns([1, 1, 1])
 
 with col_name:
     save_name = st.text_input("Save Name", placeholder="e.g. Dobbie's Wedding Budget")
 
 with col_save:
+    st.write("")
+    st.write("")
     if st.button("💾 Save"):
         if save_name.strip():
             supabase.table("budgets").upsert({
@@ -333,6 +383,8 @@ with col_save:
             st.warning("Please enter a svae name")
 
 with col_load:
+    st.write("")
+    st.write("")
     if st.button("📂 Load"):
         if save_name.strip():
             result = supabase.table("budgets").select("*").eq("name", save_name).execute()
@@ -352,7 +404,7 @@ s1, s2, s3 = st.columns([2, 2, 2])
 
 with s1:
     main_cur = st.selectbox(
-        "💱 Display Currency",
+        "💱 Selected Currency",
         list(CURRENCY_SYMBOLS.keys()),
         index=list(CURRENCY_SYMBOLS.keys()).index(st.session_state.currency)
     )
@@ -384,9 +436,9 @@ else:
 st.divider()
 
 
-# ─────────────────────────────────────────────
+# 
 # 메인 레이아웃
-# ─────────────────────────────────────────────
+# 
 left_col, right_col = st.columns([3, 2], gap="large")
 
 with left_col:
@@ -403,11 +455,16 @@ with left_col:
                 nk = f"{section_key}_{idx}"
 
                 with col:
-                    # 항목명
-                    st.markdown(f"<div class='item-label'>{item['label']}</div>", unsafe_allow_html=True)
+                    # 항목명 + 삭제 추가
+                    c_title, c_del = st.columns([5, 1], vertical_alignment="center")
+                    c_title.markdown(f"<div class='item-label'>{item['label']}</div>", unsafe_allow_html=True)
+                    with c_del:
+                        if st.button("x", key=f"del_{nk}"):
+                            data.pop(idx)
+                            st.rerun()
 
                     # 입력 통화 선택 + 금액 입력 (한 줄)
-                    ca, cb = st.columns([1, 2])
+                    ca, cb = st.columns([1.3, 2])
                     with ca:
                         item_cur = st.selectbox(
                             "Currency", list(CURRENCY_SYMBOLS.keys()),
@@ -483,9 +540,9 @@ with left_col:
     render_section("wedding_day", "🎊", "Wedding Day")
 
 
-# ─────────────────────────────────────────────
+# 
 # 오른쪽 요약 패널
-# ─────────────────────────────────────────────
+# 
 with right_col:
     all_items   = st.session_state.budget_data["pre_wedding"] + st.session_state.budget_data["wedding_day"]
     total_krw   = sum(i["krw"] for i in all_items)
@@ -513,11 +570,6 @@ with right_col:
                     font-weight:300;'>
             {badge_text}
         </div>
-        <div style='background:#1c1c1c;border:1px solid #2a2a2a;border-radius:8px;
-                    padding:0.5rem 1rem;font-size:0.85rem;color:#ffffff;flex:1;text-align:right;
-                    font-weight:300;'>
-            {progress*100:.0f}% Used
-        </div>
     </div>
     """, unsafe_allow_html=True)
 
@@ -544,7 +596,7 @@ with right_col:
     values=values,
     marker=dict(colors=colors, line=dict(color="#000000", width=2)),
     textinfo="label+percent",
-    textfont=dict(color="#ffffff", size=12),
+    textfont=dict(color="#ffffff", size=18),
     hole=0.4,  # 도넛 모양, 없애려면 0으로
     insidetextorientation="horizontal"
     ))
@@ -555,7 +607,7 @@ with right_col:
     margin=dict(t=10, b=10, l=10, r=10),
     showlegend=False,
     font=dict(color="#ffffff"),
-    height=250,
+    height=400,
     )
 
     st.plotly_chart(fig, use_container_width=True)
