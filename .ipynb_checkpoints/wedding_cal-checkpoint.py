@@ -24,7 +24,7 @@ html, body, [class*="css"], .stApp, .main, .block-container {
     background-color: #000000 !important;
     color: #ffffff !important;
     font-weight: 400 !important;
-    font-size: 22px !important;
+    font-size: 20px !important;
 }
 
 #MainMenu, footer, header { visibility: hidden; }
