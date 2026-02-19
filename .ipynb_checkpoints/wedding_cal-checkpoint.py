@@ -1,6 +1,7 @@
 import streamlit as st
 import requests
 import plotly.graph_objects as go
+from supabase import create_client
 
 st.set_page_config(page_title="Wedding Cost Calculator", layout="wide", page_icon="💍")
 
@@ -136,6 +137,9 @@ div[data-testid="stCaptionContainer"] p {
     font-size: 0.78rem !important;
     font-weight: 300 !important;
 }
+div[data-testid="stTextInput"] input::placeholder {
+    color: #eeeeee !important;
+}
 
 /* 커스텀 */
 .section-title {
@@ -229,6 +233,10 @@ def get_rate(currency: str) -> float:
         return r.json()["rates"].get(currency, FALLBACK.get(currency, 0.001))
     except:
         return FALLBACK.get(currency, 0.001)
+    supabase = create_client(
+    st.secrets["SUPABASE_URL"],
+    st.secrets["SUPABASE_KEY"]
+)
 
 
 # ─────────────────────────────────────────────
@@ -302,6 +310,44 @@ st.markdown("<p style='color:#ffffff;font-weight:300;margin-top:-0.4rem;margin-b
 # ─────────────────────────────────────────────
 # 설정 행
 # ─────────────────────────────────────────────
+st.markdown("---")
+col_save, col_load, col_name = st.columns([1, 1, 2])
+
+with col_name:
+    save_name = st.text_input("Save Name", placeholder="e.g. Dobbie's Wedding Budget")
+
+with col_save:
+    if st.button("💾 Save"):
+        if save_name.strip():
+            supabase.table("budgets").upsert({
+                "name": save_name,
+                "data": {
+                    "budget_data": st.session_state.budget_data,
+                    "target_krw": st.session_state.target_krw,
+                    "guests": st.session_state.guests,
+                    "currency": st.session_state.currency,
+                }
+            }).execute()
+            st.success("saved!")
+        else:
+            st.warning("Please enter a svae name")
+
+with col_load:
+    if st.button("📂 Load"):
+        if save_name.strip():
+            result = supabase.table("budgets").select("*").eq("name", save_name).execute()
+            if result.data:
+                saved = result.data[0]["data"]
+                st.session_state.budget_data = saved["budget_data"]
+                st.session_state.target_krw  = saved["target_krw"]
+                st.session_state.guests      = saved["guests"]
+                st.session_state.currency    = saved["currency"]
+                st.rerun()
+            else:
+                st.warning("No daved data found with that name.")
+        else:
+            st.warning("Please enter a name to load.")
+st.markdown("---")
 s1, s2, s3 = st.columns([2, 2, 2])
 
 with s1:
