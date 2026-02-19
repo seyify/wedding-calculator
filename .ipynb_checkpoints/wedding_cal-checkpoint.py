@@ -251,6 +251,32 @@ button[key*="del_"] {
     font-size: 0.5rem !important;
     line-height: 0 !important;
 }
+/* 모바일 최적화 */
+@media (max-width: 768px) {
+  .block-container { padding: 1rem 1rem !important; }
+  html, body, [class*="css"], .stApp, .main, .block-container {
+    font-size: 16px !important;
+  }
+
+  /* Streamlit columns가 모바일에서 wrap(세로쌓임) 되는 걸 방지 */
+  div[data-testid="stHorizontalBlock"] {
+    flex-wrap: nowrap !important;
+    gap: 0.5rem !important;
+  }
+
+  /* column이 너무 좁아지며 깨지는 것 방지 */
+  div[data-testid="column"] {
+    min-width: 0 !important;
+  }
+
+  /* 삭제 버튼 터치 영역/가독성 */
+  button[key*="del_"] {
+    font-size: 0.9rem !important;
+    width: 2.0rem !important;
+    height: 2.0rem !important;
+    line-height: 1 !important;
+  }
+}
 
 </style>
 """, unsafe_allow_html=True)
