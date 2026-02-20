@@ -352,7 +352,7 @@ def fmt(val, currency=None):
 # 
 # 헤더
 # 
-st.markdown("<h1>💍 Wedding Cost <span style='font-family: Playfair Display, serif;'>Calculator</span></h1>", unsafe_allow_html=True)
+st.markdown("<h1>💍 Wedding Cost Calculator</h1>", unsafe_allow_html=True)
 st.markdown("<p style='color:#ffffff;font-weight:300;margin-top:-0.4rem;margin-bottom:1.5rem;'>Plan smart. Spend wisely.</p>", unsafe_allow_html=True)
 
 
