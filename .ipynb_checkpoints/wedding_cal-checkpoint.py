@@ -352,7 +352,7 @@ def fmt(val, currency=None):
 # 헤더
 # 
 st.markdown("<h1>💍 Wedding Cost Calculator</h1>", unsafe_allow_html=True)
-st.markdown("<p style='color:#ffffff;font-weight:300;margin-top:-0.4rem;margin-bottom:1.5rem;'>Plan smart. Spend wisely</p>", unsafe_allow_html=True)
+st.markdown("<p style='color:#ffffff;font-weight:300;margin-top:-0.4rem;margin-bottom:1.5rem;'>Plan smart. Spend wisely.</p>", unsafe_allow_html=True)
 
 
 # 
@@ -369,7 +369,7 @@ with col_save:
     st.write("")
     if st.button("💾 Save"):
         if save_name.strip():
-            supabase.table("budgets").upsert({
+            supabase.table("budget").insert({
                 "name": save_name,
                 "data": {
                     "budget_data": st.session_state.budget_data,
@@ -387,7 +387,7 @@ with col_load:
     st.write("")
     if st.button("📂 Load"):
         if save_name.strip():
-            result = supabase.table("budgets").select("*").eq("name", save_name).execute()
+            result = supabase.table("budget").select("*").eq("name", save_name).execute()
             if result.data:
                 saved = result.data[0]["data"]
                 st.session_state.budget_data = saved["budget_data"]
