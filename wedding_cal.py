@@ -232,7 +232,7 @@ button[data-testid="stNumberInputStepDown"] {
 button[key*="del_"] {
     width: 18px !important;
     height: 18px !important;
-    font-size: 10px !important;
+    font-size: 14px !important;
 
     padding: 0 !important;
     min-height: 0 !important;
@@ -279,7 +279,7 @@ def get_rate(currency: str) -> float:
         return r.json()["rates"].get(currency, FALLBACK.get(currency, 0.001))
     except:
         return FALLBACK.get(currency, 0.001)
-    supabase = create_client(
+supabase = create_client(
     st.secrets["SUPABASE_URL"],
     st.secrets["SUPABASE_KEY"]
 )
