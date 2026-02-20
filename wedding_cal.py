@@ -7,6 +7,7 @@ st.set_page_config(page_title="Wedding Cost Calculator", layout="wide", page_ico
 
 st.markdown("""
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap');
 :root {
     --bg:       #000000;
     --surface:  #111111;
@@ -20,7 +21,7 @@ st.markdown("""
 }
 
 html, body, [class*="css"], .stApp, .main, .block-container {
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, sans-serif !important;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif !important;
     background-color: #000000 !important;
     color: #ffffff !important;
     font-weight: 400 !important;
@@ -351,7 +352,7 @@ def fmt(val, currency=None):
 # 
 # 헤더
 # 
-st.markdown("<h1>💍 Wedding Cost Calculator</h1>", unsafe_allow_html=True)
+st.markdown("<h1>💍 Wedding Cost <span style='font-family: Playfair Display, serif;'>Calculator</span></h1>", unsafe_allow_html=True)
 st.markdown("<p style='color:#ffffff;font-weight:300;margin-top:-0.4rem;margin-bottom:1.5rem;'>Plan smart. Spend wisely.</p>", unsafe_allow_html=True)
 
 
@@ -380,7 +381,7 @@ with col_save:
             }).execute()
             st.success("saved!")
         else:
-            st.warning("Please enter a svae name")
+            st.warning("Please enter a save name")
 
 with col_load:
     st.write("")
@@ -396,7 +397,7 @@ with col_load:
                 st.session_state.currency    = saved["currency"]
                 st.rerun()
             else:
-                st.warning("No daved data found with that name.")
+                st.warning("No saved data found with that name.")
         else:
             st.warning("Please enter a name to load.")
 st.markdown("---")
