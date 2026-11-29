@@ -31,7 +31,7 @@ html, body, [class*="css"], .stApp, .main, .block-container {
 #MainMenu, footer, header { visibility: hidden; }
 .block-container { padding: 2rem 3rem !important; max-width: 1400px; }
 
-/* 모든 텍스트 흰색 */
+/* Set all text to white */
 h1, h2, h3, h4, p, span, label, div, li, a {
     color: #ffffff !important;
     font-weight: 400 !important;
@@ -44,7 +44,7 @@ h1 {
     margin-bottom: 0 !important;
 }
 
-/* 위젯 라벨 */
+/* Widget labels */
 div[data-testid="stWidgetLabel"] label,
 div[data-testid="stWidgetLabel"] p {
     color: #ffffff !important;
@@ -54,7 +54,7 @@ div[data-testid="stWidgetLabel"] p {
     letter-spacing: 0.08em;
 }
 
-/* 입력창 */
+/* Input fields */
 div[data-testid="stNumberInput"] input,
 div[data-testid="stTextInput"] input,
 div[data-testid="stTextArea"] textarea {
@@ -71,7 +71,7 @@ div[data-testid="stTextInput"] input:focus {
     box-shadow: 0 0 0 2px rgba(232,84,122,0.15) !important;
 }
 
-/* 셀렉트박스 */
+/* Select boxes */
 div[data-testid="stSelectbox"] > div > div,
 div[data-baseweb="select"] span,
 div[data-baseweb="select"] div {
@@ -85,7 +85,7 @@ div[data-baseweb="popover"] ul { background: #1c1c1c !important; }
 div[data-baseweb="popover"] li { color: #ffffff !important; font-weight: 300 !important; }
 div[data-baseweb="popover"] li:hover { background: #2a2a2a !important; }
 
-/* 버튼 */
+/* Buttons */
 .stButton > button {
     background: transparent !important;
     color: #ffffff !important;
@@ -99,7 +99,7 @@ div[data-baseweb="popover"] li:hover { background: #2a2a2a !important; }
 .stButton > button:hover { opacity: 0.82 !important; }
 .stButton > button p { font-weight: 400 !important; }
 
-/* 메트릭 */
+/* Metrics */
 div[data-testid="stMetric"] {
     background: #111111 !important;
     border: 1px solid #2a2a2a !important;
@@ -120,11 +120,11 @@ div[data-testid="stMetricValue"] {
 }
 div[data-testid="stMetricDelta"] { display: none; }
 
-/* 프로그레스바 */
+/* Progress bar */
 div[data-testid="stProgressBar"] > div { background: #1c1c1c !important; border-radius: 99px !important; }
 div[data-testid="stProgressBar"] > div > div { background: linear-gradient(90deg, #e8547a, #f4a261) !important; border-radius: 99px !important; }
 
-/* 익스팬더 */
+/* Expanders */
 div[data-testid="stExpander"] {
     background: #111111 !important;
     border: 1px solid #2a2a2a !important;
@@ -166,7 +166,7 @@ button[data-testid="stNumberInputStepDown"] {
     display: none !important;
 }
 
-/* 커스텀 */
+/* Custom styles */
 .section-title {
     font-size: 1.3rem;
     font-weight: 400;
@@ -244,12 +244,12 @@ button[key*="del_"] {
 
     line-height: 1 !important;
 }
-/* 삭제 버튼과 레이블의 수직 정렬을 맞추기 */
+/* Vertically align the delete button and label */
 div[data-testid="column"]:has(button[key*="del_"]) {
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    margin-top: 1px; /* 레이블 텍스트 높이에 맞춰 미세 조정 */
+    margin-top: 1px; /* Fine-tune alignment with the label text */
 }
 
 
@@ -258,7 +258,7 @@ div[data-testid="column"]:has(button[key*="del_"]) {
 
 
 # 
-# 환율
+# Exchange rates
 # 
 CURRENCY_SYMBOLS = {
     "USD": "$", "EUR": "€", "GBP": "£", "JPY": "¥",
@@ -287,7 +287,7 @@ supabase = create_client(
 
 
 # 
-# 세션 초기화
+# Session initialization
 # 
 def default_items():
     return {
@@ -323,7 +323,7 @@ if "note_editing"  not in st.session_state: st.session_state.note_editing   = {}
 
 
 # 
-# 헬퍼
+# Helper functions
 # 
 def krw_to_main(krw_val):
     return krw_val * get_rate(st.session_state.currency)
@@ -342,7 +342,7 @@ def from_krw(krw_val, currency):
 def fmt(val, currency=None):
     cur = currency or st.session_state.currency
     sym = CURRENCY_SYMBOLS.get(cur, "")
-    # 소수점 불필요한 통화
+    # Currencies displayed without decimal places
     no_decimal = ["JPY", "KRW", "VND", "HKD", "THB"]
     if cur in no_decimal or abs(val) >= 10000:
         return f"{sym} {val:,.0f}"
@@ -350,14 +350,14 @@ def fmt(val, currency=None):
 
 
 # 
-# 헤더
+# Header
 # 
 st.markdown("<h1>💍 Wedding Cost Calculator</h1>", unsafe_allow_html=True)
 st.markdown("<p style='color:#ffffff;font-weight:300;margin-top:-0.4rem;margin-bottom:1.5rem;'>Plan smart. Spend wisely.</p>", unsafe_allow_html=True)
 
 
 # 
-# 설정 행
+# Settings row
 # 
 st.markdown("---")
 col_save, col_load, col_name = st.columns([1, 1, 1])
@@ -412,7 +412,7 @@ with s1:
     st.session_state.currency = main_cur
 
 with s2:
-    # Target budget은 display currency 기준
+    # Target budget in the display currency
     main_sym = CURRENCY_SYMBOLS.get(main_cur, "")
     target_in_main = krw_to_main(st.session_state.target_krw)
     new_target = st.number_input(
@@ -427,7 +427,7 @@ with s3:
     guests_input = st.number_input("👥 Guests", min_value=1, value=st.session_state.guests, step=1, key="guests_widget")
     st.session_state.guests = int(guests_input)
 
-# 환율 안내
+# Exchange rate information
 main_rate = get_rate(main_cur)
 if main_cur != "KRW" and main_rate:
     st.caption(f"📡 Live Rate: {main_sym}1 {main_cur} = ₩{1/main_rate:,.1f} KRW")
@@ -438,7 +438,7 @@ st.divider()
 
 
 # 
-# 메인 레이아웃
+# Main layout
 # 
 left_col, right_col = st.columns([3, 2], gap="large")
 
@@ -456,7 +456,7 @@ with left_col:
                 nk = f"{section_key}_{idx}"
 
                 with col:
-                    # 항목명 + 삭제 추가
+                    # Item label and delete button
                     c_title, c_del = st.columns([5, 1], vertical_alignment="center")
                     c_title.markdown(f"<div class='item-label'>{item['label']}</div>", unsafe_allow_html=True)
                     with c_del:
@@ -464,7 +464,7 @@ with left_col:
                             data.pop(idx)
                             st.rerun()
 
-                    # 입력 통화 선택 + 금액 입력 (한 줄)
+                    # Currency selection and amount input on one row
                     ca, cb = st.columns([1.3, 2])
                     with ca:
                         item_cur = st.selectbox(
@@ -484,31 +484,31 @@ with left_col:
                         )
                         item["krw"] = to_krw(new_val, item_cur)
 
-                    # Main currency로 환산 표시
+                    # Display the converted amount in the main currency
                     converted = krw_to_main(item["krw"])
                     st.markdown(
                         f"<div class='converted-amount'>= {fmt(converted)}</div>",
                         unsafe_allow_html=True
                     )
 
-                    # 메모 입력 / 표시
+                    # Note input and display
                     is_editing = st.session_state.note_editing.get(nk, False)
                     if is_editing:
                         new_note = st.text_input(
-                            "메모", value=item["note"], key=f"note_input_{nk}",
-                            placeholder="메모 입력 후 Enter...",
+                            "Note", value=item["note"], key=f"note_input_{nk}",
+                            placeholder="Enter a note and press Enter...",
                             label_visibility="collapsed"
                         )
-                        # text_input은 Enter 치면 값이 확정됨
+                        # The text input value is confirmed when Enter is pressed
                         if new_note != item["note"]:
                             item["note"] = new_note
-                        # 메모가 입력되면 편집 종료 (값이 있으면 닫기 버튼 표시)
+                        # Finish editing after entering a note (show a close button when a value exists)
                         if st.button("✓", key=f"note_done_{nk}"):
                             st.session_state.note_editing[nk] = False
                             st.rerun()
                     else:
                         if item["note"]:
-                            # 메모 텍스트 표시 + 클릭해서 편집
+                            # Display the note and allow editing on click
                             st.markdown(f"<div class='note-display'>📝 {item['note']}</div>", unsafe_allow_html=True)
                             if st.button("✏️", key=f"note_edit_{nk}"):
                                 st.session_state.note_editing[nk] = True
@@ -542,7 +542,7 @@ with left_col:
 
 
 # 
-# 오른쪽 요약 패널
+# Right-hand summary panel
 # 
 with right_col:
     all_items   = st.session_state.budget_data["pre_wedding"] + st.session_state.budget_data["wedding_day"]
@@ -560,7 +560,7 @@ with right_col:
     st.metric("YOUR BUDGET",   fmt(target_main))
     st.metric("REMAINING",     fmt(abs(remaining)))
 
-    # On Track 배지
+    # On Track badge
     badge_bg    = "#0d2318" if on_track else "#2e0d14"
     badge_color = "#3ecf8e" if on_track else "#e8547a"
     badge_text  = "✅ On Track" if on_track else "⚠️ Over Budget"
@@ -598,7 +598,7 @@ with right_col:
     marker=dict(colors=colors, line=dict(color="#000000", width=2)),
     textinfo="label+percent",
     textfont=dict(color="#ffffff", size=18),
-    hole=0.4,  # 도넛 모양, 없애려면 0으로
+    hole=0.4,  # Donut shape; set to 0 for a regular pie chart
     insidetextorientation="horizontal"
     ))
 
